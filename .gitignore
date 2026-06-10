@@ -1,0 +1,17 @@
+node_modules/
+npm-debug.log*
+*.log
+.npm-cache/
+.cache/
+.tmp/
+coverage/
+dist/
+*.tgz
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+scratch/

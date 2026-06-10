@@ -1,0 +1,7 @@
+{
+  "route_type": "slash_command",
+  "target_module": "SIGMA_BUILD",
+  "classifier_confidence": 1.0,
+  "fallback_action": "none"
+}
+

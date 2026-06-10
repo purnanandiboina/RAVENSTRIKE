@@ -1,0 +1,21 @@
+{
+  "header": {
+    "agent": "RAVENSTRIKE",
+    "module": "SIGMA_BUILD",
+    "platform": "QRadar",
+    "technique": { "id": "T1059", "name": "Command and Scripting Interpreter" },
+    "confidence": { "level": "MEDIUM", "rationale": "Partial indicator overlap." },
+    "status": "OK"
+  },
+  "assumptions": [],
+  "blind_spots": [],
+  "sigma_rule": "title: Weak Rule\ndetection:\n  selection:\n    Image|contains: powershell.exe\n  condition: selection",
+  "sigma_quality": {
+    "has_fp_filter": false,
+    "has_mitre_tags": true,
+    "condition_safe": false,
+    "fp_rationale": ""
+  },
+  "platform_query": "SELECT * FROM events LAST 24 HOURS"
+}
+

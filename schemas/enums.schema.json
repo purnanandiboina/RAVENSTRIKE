@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ravenstrike.local/schemas/enums.schema.json",
+  "title": "RAVENSTRIKE Enums",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "platform": {
+      "type": "string",
+      "enum": ["QRadar", "CrowdStrike", "Sentinel", "Elastic", "Splunk", "Generic"]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P1", "P2", "P3", "P4"]
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["TP", "FP", "UNKNOWN"]
+    },
+    "confidence_level": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["OK", "INSUFFICIENT_DATA", "INSUFFICIENT_PUBLIC_DATA", "ERROR"]
+    }
+  },
+  "required": ["platform", "priority", "verdict", "confidence_level", "status"]
+}
+

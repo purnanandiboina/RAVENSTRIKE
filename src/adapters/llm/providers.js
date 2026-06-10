@@ -1,0 +1,67 @@
+import { LLMAdapter } from "./base.js";
+
+export class MockAdapter extends LLMAdapter {
+  constructor() {
+    super("mock");
+  }
+
+  async complete(messages) {
+    const last = messages[messages.length - 1]?.content ?? "";
+    return { text: `MOCK_RESPONSE: ${last}` };
+  }
+}
+
+export class OpenAIAdapter extends LLMAdapter {
+  constructor({ apiKey, model = "gpt-4.1-mini", baseUrl = "https://api.openai.com/v1", timeoutMs = 30000 }) {
+    super("openai");
+    this.apiKey = apiKey;
+    this.model = model;
+    this.baseUrl = baseUrl.replace(/\/$/, "");
+    this.timeoutMs = timeoutMs;
+  }
+
+  async complete(messages) {
+    if (!this.apiKey) throw new Error("OPENAI_API_KEY missing");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
+    let response;
+    try {
+      response = await fetch(`${this.baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.apiKey}` },
+        body: JSON.stringify({ model: this.model, messages }),
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (!response.ok) throw new Error(`OpenAI error: ${response.status}`);
+    const data = await response.json();
+    return { text: data.choices?.[0]?.message?.content ?? "" };
+  }
+}
+
+export function createAdapter({
+  provider = "mock",
+  apiKey,
+  model,
+  baseUrl,
+  timeoutMs
+} = {}) {
+  const normalized = provider.toLowerCase();
+  if (normalized === "mock") return new MockAdapter();
+  if (normalized === "openai") {
+    return new OpenAIAdapter({ apiKey, model, baseUrl, timeoutMs });
+  }
+  throw new Error(`Unsupported LLM provider: ${provider}`);
+}
+
+export function createAdapterFromEnv() {
+  return createAdapter({
+    provider: process.env.RAVENSTRIKE_LLM_PROVIDER ?? "mock",
+    apiKey: process.env.OPENAI_API_KEY,
+    model: process.env.RAVENSTRIKE_OPENAI_MODEL ?? "gpt-4.1-mini",
+    baseUrl: process.env.RAVENSTRIKE_OPENAI_BASE_URL ?? "https://api.openai.com/v1",
+    timeoutMs: Number(process.env.RAVENSTRIKE_LLM_TIMEOUT_MS ?? 30000)
+  });
+}

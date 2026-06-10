@@ -1,0 +1,7 @@
+{
+  "route_type": "intent_classifier",
+  "target_module": "SIGMA_BUILD",
+  "classifier_confidence": 1.7,
+  "fallback_action": "none"
+}
+

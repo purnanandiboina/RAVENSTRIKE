@@ -1,0 +1,21 @@
+{
+  "header": {
+    "agent": "RAVENSTRIKE",
+    "module": "SIGMA_BUILD",
+    "platform": "CrowdStrike",
+    "technique": { "id": "T1059.001", "name": "PowerShell" },
+    "confidence": { "level": "HIGH", "rationale": "Process telemetry and command patterns align." },
+    "status": "OK"
+  },
+  "assumptions": ["Process creation telemetry available"],
+  "blind_spots": ["Encoded commands split across fields may be missed"],
+  "sigma_rule": "title: Suspicious Encoded PowerShell\nid: 8f39f6a6-7b2f-4302-8d78-eebf7f9ba630\ndetection:\n  selection:\n    CommandLine|contains: '-enc'\n  filter_main_admin:\n    User|contains: 'admin_automation'\n  condition: selection and not 1 of filter_main_*",
+  "sigma_quality": {
+    "has_fp_filter": true,
+    "has_mitre_tags": true,
+    "condition_safe": true,
+    "fp_rationale": "Known automation account excluded."
+  },
+  "platform_query": "#event_simpleName=ProcessRollup2 | CommandLine=/.*-enc.*/"
+}
+

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"https://ravenstrike.local/schemas/module_7_output.schema.json","allOf":[{"$ref":"module_common.schema.json"}],"type":"object","unevaluatedProperties":false,"properties":{"triage_brief":{"$ref":"triage_brief.schema.json"}},"required":["triage_brief"]}

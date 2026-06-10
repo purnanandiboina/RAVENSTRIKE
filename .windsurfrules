@@ -1,0 +1,22 @@
+# Windsurf Rules for RAVENSTRIKE
+
+## Project Stack & Design
+- Node.js ESM (ECMAScript Modules)
+- No build step (runs directly with `node`)
+- CLI Framework: Commander
+- Validation: Ajv with JSON Schemas in [schemas/](file:///d:/Documents/Purna's%20Project/schemas/)
+- Terminal UI: Blessed
+
+## Command Reference
+- Test: `npm test`
+- Lint/Validate: `npm run validate`
+- Run Pipeline: `node bin/ravenstrike.js run --input "<prompt>" --platform <platform>`
+- Dashboard: `node bin/ravenstrike.js dashboard`
+
+## AI Context and Schema Enforcement
+- When writing modules or modifying pipeline output, consult the schemas in [schemas/](file:///d:/Documents/Purna's%20Project/schemas/).
+- Ensure all module outputs include:
+  - `header` with `agent`, `module`, `platform`, `technique`
+  - `confidence` with `level` and `rationale`
+  - `status` field
+- Avoid direct raw field mutations; use normalized validation pathways in [validation.js](file:///d:/Documents/Purna's%20Project/src/core/validation.js).
