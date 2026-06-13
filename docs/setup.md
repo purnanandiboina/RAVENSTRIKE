@@ -1,77 +1,92 @@
-# Setup Guide
+# End-User Setup Guide
+
+This guide describes how to install, configure, and launch RAVENSTRIKE.
 
 ## Prerequisites
 
-- GitHub Desktop
-- Node.js 20 or newer from [nodejs.org](https://nodejs.org/)
-- npm, included with Node.js
+RAVENSTRIKE runs on any platform supporting Node.js (Windows, macOS, Linux).
 
-Verify the installation in PowerShell or a terminal:
+- **Node.js**: Version 20 or newer (download from [nodejs.org](https://nodejs.org/))
+- **npm**: Version 10 or newer (automatically installed with Node.js)
 
-```powershell
+Verify your Node.js version in your terminal (PowerShell, CMD, or Bash):
+
+```bash
 node --version
 npm --version
 ```
 
-## Clone with GitHub Desktop
+---
 
-1. Open GitHub Desktop and select **File > Clone repository**.
-2. Choose the **URL** tab.
-3. Enter `https://github.com/purnanandiboina/RAVENSTRIKE`.
-4. Choose a local folder and select **Clone**.
-5. Open **Repository > Open in Terminal**.
+## Installation & Running Methods
 
-Install the exact locked dependencies and run checks:
+You can run RAVENSTRIKE either without installing it (via `npx`), or by installing it globally on your system.
 
-```powershell
-npm ci
-npm run check
-```
+### Method 1: No-Install (Quick Run via `npx`)
 
-## Start RAVENSTRIKE
+You can run RAVENSTRIKE instantly without global installation by prefixing commands with `npx @ravenstrike/agent`:
 
-Dashboard:
+* **Start the Interactive Terminal Dashboard**:
+  ```bash
+  npx @ravenstrike/agent dashboard
+  ```
 
-```powershell
-npm run dash
-```
+* **Run a single pipeline scenario command**:
+  ```bash
+  npx @ravenstrike/agent run --input "suspicious encoded PowerShell" --platform QRadar
+  ```
 
-Single command:
+---
 
-```powershell
-node bin/ravenstrike.js run --input "/scope suspicious encoded PowerShell" --platform CrowdStrike
-```
+### Method 2: Global Installation
 
-## Provider Configuration
+If you intend to use RAVENSTRIKE frequently, you can install it globally so the `ravenstrike` command is available system-wide:
 
-No provider configuration is needed for the default mock adapter.
+1. Install the package:
+   ```bash
+   npm install --global @ravenstrike/agent
+   ```
 
-To select the OpenAI-compatible adapter for development:
+2. Run the application:
+   * **Dashboard**:
+     ```bash
+     ravenstrike dashboard
+     ```
+   * **Command Line Interface (CLI)**:
+     ```bash
+     ravenstrike run --input "your threat description here" --platform CrowdStrike
+     ```
+
+---
+
+## Configuring the LLM AI Engine
+
+By default, RAVENSTRIKE operates in `mock` mode. It will generate deterministic outcomes based on local rule templates and does not send data over the internet or require credentials.
+
+To enable dynamic AI generation using an OpenAI-compatible model, configure your API keys in your terminal environment.
+
+### On Windows (PowerShell)
+
+Set environment variables in your active terminal:
 
 ```powershell
 $env:RAVENSTRIKE_LLM_PROVIDER = "openai"
-$env:OPENAI_API_KEY = "your-api-key"
-$env:RAVENSTRIKE_OPENAI_MODEL = "gpt-4.1-mini"
-$env:RAVENSTRIKE_LLM_TIMEOUT_MS = "30000"
+$env:OPENAI_API_KEY = "your-actual-openai-api-key"
+$env:RAVENSTRIKE_OPENAI_MODEL = "gpt-4.1-mini" # Optional, defaults to gpt-4.1-mini
 ```
 
-Do not put credentials in tracked files. Environment-specific `.env` files are ignored by Git.
+### On macOS / Linux (Bash or Zsh)
 
-## Install from npm
-
-After the package is published:
-
-```powershell
-npm install --global ravenstrike-agent
-ravenstrike --help
-ravenstrike dashboard
+```bash
+export RAVENSTRIKE_LLM_PROVIDER="openai"
+export OPENAI_API_KEY="your-actual-openai-api-key"
+export RAVENSTRIKE_OPENAI_MODEL="gpt-4.1-mini" # Optional
 ```
 
-Until then, use the repository commands above.
+---
 
 ## Troubleshooting
 
-- If `node` is not found, restart the terminal after installing Node.js.
-- If installation differs from the lockfile, use `npm ci` rather than `npm install`.
-- If the dashboard cannot render, use the non-interactive `run` command and confirm the terminal supports ANSI output.
-- On Windows with multiple Node managers, verify `where.exe node` and `where.exe npm` point to the intended installation.
+* **Command not found (Windows)**: If the `ravenstrike` command is not recognized after global installation, restart your terminal. If it still fails, make sure the npm global bin folder is in your environment's PATH variable (typically `%USERPROFILE%\AppData\Roaming\npm`).
+* **Interactive Dashboard looks distorted**: The Blessed-based terminal dashboard needs a terminal that supports ANSI formatting. We recommend using **Windows Terminal**, **VS Code Integrated Terminal**, or **macOS Terminal/iTerm2**.
+* **LLM connection timed out**: If calls to OpenAI time out, you can extend the timeout limit by setting the `RAVENSTRIKE_LLM_TIMEOUT_MS` environment variable (e.g. `$env:RAVENSTRIKE_LLM_TIMEOUT_MS = "60000"` for 60 seconds).

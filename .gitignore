@@ -15,3 +15,5 @@ Thumbs.db
 .idea/
 .vscode/
 scratch/
+baseline_memory.json
+mock_siem_data/rag_index.json

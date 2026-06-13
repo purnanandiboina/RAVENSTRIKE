@@ -5,8 +5,9 @@ import { assertSupportedPlatform } from "./platforms.js";
 import { validateModuleOutput, validateRouterOutput, validateSoarHandoff } from "./validation.js";
 
 export class RavenstrikeOrchestrator {
-  constructor({ llmAdapter }) {
+  constructor({ llmAdapter, ragAdapter = null }) {
     this.llmAdapter = llmAdapter;
+    this.ragAdapter = ragAdapter;
     this.baseline = new BaselineMemory();
     this.heal = new SelfHealingGuard();
   }
@@ -16,7 +17,15 @@ export class RavenstrikeOrchestrator {
     const route = validateRouterOutput(routeInput(input));
     const rarity = this.baseline.rarityScore(input);
     this.baseline.observe(input);
-    const ctx = { input, platform, route, rarity, receivedAt: new Date().toISOString() };
+    const ctx = { 
+      input, 
+      platform, 
+      route, 
+      rarity, 
+      receivedAt: new Date().toISOString(),
+      llmAdapter: this.llmAdapter,
+      ragAdapter: this.ragAdapter
+    };
     const metadata = { llm_provider: this.llmAdapter.name, rarity_score: rarity };
     try {
       if (route.target_module === "FULL_PIPELINE") {

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { RavenstrikeOrchestrator } from "../src/core/orchestrator.js";
 
 test("rejects unsupported platform names", async () => {
-  const orchestrator = new RavenstrikeOrchestrator({ llmAdapter: { name: "test" } });
+  const orchestrator = new RavenstrikeOrchestrator({ llmAdapter: { name: "mock" } });
 
   await assert.rejects(
     orchestrator.run({ input: "test alert", platform: "UnknownSIEM" }),
@@ -13,7 +13,7 @@ test("rejects unsupported platform names", async () => {
 });
 
 test("full pipeline contains ingest through package delivery artifacts", async () => {
-  const orchestrator = new RavenstrikeOrchestrator({ llmAdapter: { name: "test" } });
+  const orchestrator = new RavenstrikeOrchestrator({ llmAdapter: { name: "mock" } });
 
   const result = await orchestrator.run({
     input: "run full pipeline for encoded PowerShell",
@@ -37,7 +37,7 @@ test("full pipeline contains ingest through package delivery artifacts", async (
 });
 
 test("reserved modules return an explicit not-implemented response", async () => {
-  const orchestrator = new RavenstrikeOrchestrator({ llmAdapter: { name: "test" } });
+  const orchestrator = new RavenstrikeOrchestrator({ llmAdapter: { name: "mock" } });
 
   const result = await orchestrator.run({ input: "/yara suspicious sample", platform: "Generic" });
 

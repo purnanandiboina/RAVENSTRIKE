@@ -1,10 +1,14 @@
 import blessed from "blessed";
 import { createAdapterFromEnv } from "../adapters/llm/providers.js";
+import { KnowledgeBaseAdapter } from "../adapters/rag/index.js";
 import { RavenstrikeOrchestrator } from "../core/orchestrator.js";
 
 export async function startDashboard() {
   const screen = blessed.screen({ smartCSR: true, title: "RAVENSTRIKE Dashboard" });
-  const orchestrator = new RavenstrikeOrchestrator({ llmAdapter: createAdapterFromEnv() });
+  const orchestrator = new RavenstrikeOrchestrator({ 
+    llmAdapter: createAdapterFromEnv(),
+    ragAdapter: new KnowledgeBaseAdapter()
+  });
 
   const log = blessed.log({ top: 0, left: 0, width: "100%", height: "75%", border: "line", label: " Pipeline Events ", scrollable: true, keys: true });
   const input = blessed.textbox({ bottom: 0, left: 0, width: "80%", height: 3, border: "line", label: " Input ", inputOnFocus: true });

@@ -1,57 +1,102 @@
-# Usage Guide
+# End-User Usage Guide
 
-## Command Help
+This guide describes how to interact with RAVENSTRIKE via the terminal dashboard or single CLI commands.
+
+---
+
+## 1. The Command Line Interface (CLI)
+
+The CLI is best for scripting, automating pipeline steps, or receiving raw JSON output directly into files or downstream SIEM/SOAR setups.
+
+### Command Help
+To view all available commands and flags:
 
 ```bash
-node bin/ravenstrike.js --help
-node bin/ravenstrike.js run --help
+# Using global installation:
+ravenstrike --help
+ravenstrike run --help
+
+# Or using npx:
+npx @ravenstrike/agent --help
+npx @ravenstrike/agent run --help
 ```
 
-## Terminal Dashboard
+---
+
+## 2. Interactive Terminal Dashboard
+
+For a visual, guided workflow, launch the dashboard:
 
 ```bash
-npm run dash
+# Using global installation:
+ravenstrike dashboard
+
+# Or using npx:
+npx @ravenstrike/agent dashboard
 ```
 
-Enter a threat scenario or supported slash command and press Enter. Use `q` or `Ctrl+C` to exit.
+* **How to use**: Type your threat description or a slash command in the input box at the bottom, and press **Enter**.
+* **Navigation**: Scroll pipeline events using arrow keys or page up/down.
+* **Exit**: Press `q` or `Ctrl+C` to quit.
 
-The dashboard echoes input locally. Do not paste unredacted secrets, customer data, or restricted alert content into an evaluation environment.
+> [!WARNING]
+> The dashboard displays and logs entered text locally. Avoid pasting unredacted credentials, API keys, or customer-identifiable information.
 
-## Single-Module Runs
+---
+
+## 3. Running Specific Pipeline Modules (Slash Commands)
+
+If you only want output from a specific stage (such as generating a Sigma rule, or just drafting triage steps), use a **slash command** as your input.
+
+### Examples:
 
 ```bash
-node bin/ravenstrike.js run --input "/scope encoded PowerShell" --platform CrowdStrike
-node bin/ravenstrike.js run --input "/sigma encoded PowerShell" --platform QRadar
-node bin/ravenstrike.js run --input "/enrich endpoint alert" --platform Generic
-node bin/ravenstrike.js run --input "/coverage" --platform Generic
-node bin/ravenstrike.js run --input "/triage suspicious process" --platform CrowdStrike
+# Get Scope: technique identification & assumptions
+ravenstrike run --input "/scope encoded PowerShell" --platform CrowdStrike
+
+# Get Detect: Sigma rule & CrowdStrike native query
+ravenstrike run --input "/sigma encoded PowerShell" --platform CrowdStrike
+
+# Get Enrich: Field extractions & priority scoring
+ravenstrike run --input "/enrich endpoint alert" --platform Generic
+
+# Get Cover: ATT&CK coverage maps
+ravenstrike run --input "/coverage" --platform Generic
+
+# Get Triage: Analyst investigative checklist
+ravenstrike run --input "/triage suspicious process" --platform QRadar
 ```
 
-Implemented module routes are `/scope`, `/sigma`, `/enrich`, `/coverage`, and `/triage`. Other command names in the technical prompt are reserved for future modules.
+---
 
-## Full Workflow
+## 4. Running the Full Pipeline
+
+To execute all 7 stages sequentially and compile a complete incident handoff package, use the full pipeline trigger:
 
 ```bash
-node bin/ravenstrike.js run \
+ravenstrike run \
   --input "run full pipeline for encoded PowerShell" \
-  --platform CrowdStrike
+  --platform QRadar
 ```
 
-The result contains:
+### The Output Structure
+The result is printed as a structured JSON object containing:
 
-- `route`: routing decision
-- `metadata`: adapter identity and rarity score
-- `steps.ingest`: normalized intake metadata
-- `steps.scope`: coverage assumptions and gaps
-- `steps.enrich`: field mapping and context score
-- `steps.detect`: Sigma-oriented artifact and platform query
-- `steps.cover`: ATT&CK coverage summary
-- `steps.triage`: analyst-facing investigation guidance
-- `steps.package`: incident handoff artifact
+* `route`: Routing confidence metrics and destination.
+* `metadata`: AI engine details (e.g. mock vs. openai provider) and rarity score.
+* `steps`:
+  * `ingest`: Intake details and raw text.
+  * `scope`: Telemetry expectations and blind spots.
+  * `enrich`: Field normalization maps and priority level (P1-P4).
+  * `detect`: The Sigma rule block and native SIEM query.
+  * `cover`: MITRE ATT&CK coverage matrix.
+  * `triage`: Evidence checklist and verdict logic.
+  * `package`: Unified incident-handoff record (with custom Incident ID).
 
-## Important Limitations
+---
 
-- Current module content is a deterministic encoded PowerShell reference scenario.
-- Platform selection changes query templates; it does not query a live SIEM.
-- Baseline memory resets when the process exits.
-- Generated artifacts require analyst validation before deployment.
+## 5. Important Limitations
+
+* **Deterministic Reference Model**: The current operational rules pipeline generates outputs modeled around the suspicious encoded PowerShell reference threat scenario.
+* **Static Query Translation**: Platform labels format output queries (e.g., KQL for Sentinel, SPL for Splunk). RAVENSTRIKE does not run live queries against your actual SIEM/EDR clusters.
+* **Rule Verification**: Always verify Sigma rules and platform query outputs before implementing them in production change controls.

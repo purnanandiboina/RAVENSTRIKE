@@ -1,0 +1,22 @@
+[
+  {
+    "timestamp": "2026-06-13T10:00:00Z",
+    "event_type": "ProcessCreation",
+    "source_ip": "192.168.1.100",
+    "user_email": "admin@company.com",
+    "command_line": "powershell.exe -enc JABzAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAEkATwAuAE0AZQBtAG8AcgB5AFMAdAByAGUAYQBtACgAWwBDAG8AbgB2AGUAcgB0AF0AOgA6AEYAcgBvAG0AQgBhAHMAZQA2ADQAUwB0AHIAaQBuAGcAKAAiAEgA...",
+    "parent_process": "cmd.exe",
+    "host_mac": "00:1A:2B:3C:4D:5E",
+    "notes": "Suspicious encoded PowerShell execution matching previous brute force payload patterns."
+  },
+  {
+    "timestamp": "2026-06-13T10:05:00Z",
+    "event_type": "Authentication",
+    "source_ip": "10.0.0.50",
+    "user_email": "svc_automation@company.com",
+    "action": "Failed Login",
+    "reason": "Bad Password",
+    "host_mac": "F0:E1:D2:C3:B4:A5",
+    "notes": "Repeated failed logins indicate possible brute force attempt on service account."
+  }
+]
