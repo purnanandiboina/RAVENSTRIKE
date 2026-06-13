@@ -1,22 +1,15 @@
-# Cursor Rules for RAVENSTRIKE
+# Cursor Rules for RAVENSTRIKE Integration
 
-## Project Stack & Design
-- Node.js ESM (ECMAScript Modules)
-- No build step (runs directly with `node`)
-- CLI Framework: Commander
-- Validation: Ajv with JSON Schemas in [schemas/](file:///d:/Documents/Purna's%20Project/schemas/)
-- Terminal UI: Blessed
+This workspace integrates RAVENSTRIKE (@ravenstrike/agent) for automated threat detection modeling.
 
-## Command Reference
-- Test: `npm test`
-- Lint/Validate: `npm run validate`
-- Run Pipeline: `node bin/ravenstrike.js run --input "<prompt>" --platform <platform>`
-- Dashboard: `node bin/ravenstrike.js dashboard`
+## MCP Integration
+RAVENSTRIKE natively supports MCP. Ensure you have added the following to your Cursor MCP settings:
+Command: `npx`
+Arguments: `-y @ravenstrike/agent@latest mcp`
 
-## AI Context and Schema Enforcement
-- When writing modules or modifying pipeline output, consult the schemas in [schemas/](file:///d:/Documents/Purna's%20Project/schemas/).
-- Ensure all module outputs include:
-  - `header` with `agent`, `module`, `platform`, `technique`
-  - `confidence` with `level` and `rationale`
-  - `status` field
-- Avoid direct raw field mutations; use normalized validation pathways in [validation.js](file:///d:/Documents/Purna's%20Project/src/core/validation.js).
+## Tool Commands
+- Run Pipeline: `npx ravenstrike run --input "<prompt>" --platform <platform>`
+- Start Dashboard: `npx ravenstrike dashboard`
+
+## Integration Context
+- Always ensure output platforms match one of: `QRadar`, `CrowdStrike`, `Sentinel`, `Elastic`, `Splunk`, `Generic`.

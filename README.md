@@ -44,6 +44,9 @@ Install the tool globally to use the `ravenstrike` CLI command anywhere:
 # Install globally
 npm install --global @ravenstrike/agent
 
+# Auto-install the MCP server into AI assistants (like Claude Desktop)
+ravenstrike init-workspace
+
 # Launch the interactive terminal dashboard
 ravenstrike dashboard
 

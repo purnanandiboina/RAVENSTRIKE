@@ -85,6 +85,29 @@ export RAVENSTRIKE_OPENAI_MODEL="gpt-4.1-mini" # Optional
 
 ---
 
+## AI Assistant MCP Setup
+
+RAVENSTRIKE natively supports the Model Context Protocol (MCP), meaning you can install it directly into AI assistants like Claude Desktop, Cursor, or Windsurf. This allows your AI to autonomously run the pipeline, draft Sigma rules, and triage scenarios using RAVENSTRIKE's tools.
+
+### Auto-Installation (Claude Desktop)
+To automatically initialize your workspace and inject the RAVENSTRIKE MCP server into Claude Desktop:
+
+```bash
+ravenstrike init-workspace
+# OR
+npx @ravenstrike/agent init-workspace
+```
+
+### Manual Configuration
+If you are using Cursor, Windsurf, or a custom MCP client, you can configure the MCP server manually. Add the following to your tool's MCP configuration settings:
+
+**Command**: `npx`
+**Arguments**: `["-y", "@ravenstrike/agent@latest", "mcp"]`
+
+*(Alternatively, if installed globally, you can use Command: `ravenstrike` and Arguments: `["mcp"]`)*
+
+---
+
 ## Troubleshooting
 
 * **Command not found (Windows)**: If the `ravenstrike` command is not recognized after global installation, restart your terminal. If it still fails, make sure the npm global bin folder is in your environment's PATH variable (typically `%USERPROFILE%\AppData\Roaming\npm`).
